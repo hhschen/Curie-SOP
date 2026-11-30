@@ -1,0 +1,478 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% Packages
+% -----------------------------------------------------
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancybox}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage[version=4]{mhchem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+\usepackage[most]{tcolorbox}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[ItalicFont={*}]
+\setCJKsansfont{Noto Sans CJK TC}
+
+\hypersetup{
+    hidelinks
+}
+
+% -----------------------------------------------------
+% tcolorbox
+% -----------------------------------------------------
+\tcbset{
+  notebox/.style={
+    colback=blue!10,
+    colframe=blue!80!black,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    fonttitle=\bfseries,
+    title={Note}
+  },
+  tipbox/.style={
+    colback=green!10,
+    colframe=green!60!black,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    fonttitle=\bfseries,
+    title={Tips}
+  },
+  warningbox/.style={
+    colback=red!10,
+    colframe=red!60!black,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    fonttitle=\bfseries,
+    title={Warning}
+  }
+}
+
+% -----------------------------------------------------
+% setting
+% -----------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+
+% -----------------------------------------------------
+% fancyhdr : footnote
+% -----------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{CFMS 操作手冊}
+\fancyhead[R]{\thepage}
+
+\setlength{\headheight}{15pt}
+
+% -----------------------------------------------------
+% cover
+% -----------------------------------------------------
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+{\Huge \textbf{CFMS 實驗儀器操作}}\\[0.5cm]
+{\Large Cryogen-Free Measurement System}\\[5cm]
+{\Large LMBE}\\
+{\large \today}
+\end{titlepage}
+
+\newpage
+
+% -----------------------------------------------------
+% content list
+% -----------------------------------------------------
+\pagenumbering{roman}
+
+\tableofcontents
+\newpage
+
+% =====================================================
+% content
+% =====================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{儀器簡介}
+
+\subsection{系統概述}
+CFMS（Cryogen-Free Measurement System，實驗室暱稱為 \textit{\textbf{Curie}}）是一套不需定期補充液氦，主要利用 cryocooler 搭配封閉式氦氣循環進行冷卻之系統。該系統可穩定產生高磁場，廣泛應用於材料科學、物性量測、低溫物理與磁性研究等領域，並支援電性、磁性等多種物理性質之量測。相較於傳統以液氦降溫的磁體系統，CFMS 具有操作成本較低及安全性較高等優點；然而，其系統結構相對複雜，需投入較多時間進行日常維護與操作管理。
+
+\subsection{系統組成}
+CFMS 系統主要由下列元件構成：
+
+\begin{itemize}
+    \item{低溫控制模組（Cooling System）}:
+    採用 \textbf{Pulse Tube Cryocooler 系統} 搭配 \textbf{He Circuit}，提供超導磁體與樣品所需之低溫環境。
+
+    \item{磁體系統（Magnet）} :
+    由超導磁體組成，可穩定產生高磁場，以滿足磁性及磁場相關實驗需求。
+
+    \item{樣品載臺（Probe / Sample Stage）}:
+    為長條式結構，上端連接溫度控制與訊號傳輸線路，底端依量測需求區分為 In-plane 與 Out-plane 配置。
+
+    \item{控制電腦與 CFMS 軟體}:
+    負責系統操作、參數設定、量測流程控制，以及量測資料之顯示與儲存。詳見附錄\ref{app:software}。
+\end{itemize}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.30]{system.png}
+    \caption{CFMS 系統架構示意圖}
+    \label{fig:cfms_system}
+\end{figure}
+
+
+\section{量測操作}
+
+\begin{tcolorbox}[warningbox]
+CFMS 具備施加高磁場之能力。為確保人員安全，配戴心臟節律器者於量測期間請勿跨越地面標線，並避免進入高磁場區域。
+\end{tcolorbox}
+
+\subsection{樣品裝載程序 (Sample Loading Procedure)}
+
+樣品裝載是實驗中最關鍵的步驟，錯誤的操作可能導致樣品空間結冰 (Icing) 或損壞探棒。
+
+\subsubsection{樣品桿取出前檢查 (Pre-Removal Checklist)}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+    \item \textbf{磁場確認}：確保磁場已完全歸零（\textbf{0 Tesla}），且超導磁體處於穩定狀態。
+    \item \textbf{溫度平衡}：系統溫度（VTI Temp）建議回升至 \textbf{300 K}，以避免低溫樣品桿取出後產生大量凝結水氣。
+    \item \textbf{儀器保護}：確認 \textbf{SourceMeter} (Keithley) 等測量儀器已關閉輸出（Output Off）。
+    \item \textbf{加熱器狀態}：確認 \textbf{Set Point B} 設置合理，且 \textbf{Heater Output} 功率已降至 \textbf{0\%}。
+\end{enumerate}
+
+\subsubsection{取出樣品桿 (Probe Removal)}
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+    \item \textbf{斷開接線}：小心拔除樣品桿頂端的電線（SourceMeter、Temperature Controller），請務必「垂直插拔」，避免歪斜損壞插針。
+    \item \textbf{建立保護真空}：開啟乾式小幫浦（IDP-3）並抽取 \textbf{Wiper Seal} 空間之空氣。此步驟可防止拔除過程中大氣水氣進入 VTI，避免低溫結晶影響系統壽命。
+    \item \textbf{提升樣品桿}：鬆開下方記號位置的固定螺絲，以「旋轉配合緩慢上推」的方式，將樣品桿完全提升至頂部停留位置。
+    \item \textbf{隔離腔體}：確實關閉 \textbf{Gate Valve} 、 \textbf{Wiper Seal} 閥門與小幫浦。
+    \item \textbf{卸除與取出}：
+    \begin{itemize}
+        \item 開啟幫浦端(IDP-3)的大氣閥進行破真空。
+        \item 鬆開固定卡鉗（Clamp）。
+        \item 再次以輕微轉動並上提的方式，將樣品桿完全拔出。
+    \end{itemize}
+\end{enumerate}
+
+\begin{tcolorbox}[
+    warningbox,
+    title=操作注意事項
+]
+
+\begin{itemize}[leftmargin=*, itemsep=10pt]
+
+\item \textbf{控溫恢復}\\
+拔除控制器連接線後，請手動確認 \textbf{Set Point B} 維持於 \textbf{300 K}，
+以保持 VTI 腔體處於乾燥的室溫狀態。
+
+
+\item \textbf{閥門限制}\\
+Wiper Seal 與 Airlock 手動閥門
+\textbf{嚴禁旋轉超過 3 圈}，
+避免閥芯脫落造成漏氣。
+
+
+\item \textbf{安全守則}
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+    \item 取出長桿時，請留意周圍空間，避免碰撞頂端感測器及接頭。
+    \item Clamp 鬆開後不得離開現場，須全程監控直到樣品桿完全移除。
+\end{itemize}
+
+\end{itemize}
+
+\end{tcolorbox}
+
+\subsubsection{樣品更換程序 (Sample Replacement Procedure)}
+
+\begin{tcolorbox}[
+    notebox,
+    title=前期準備,
+    left=4mm,
+    right=4mm,
+    top=2mm,
+    bottom=2mm,
+]
+
+\begin{itemize}[leftmargin=*, itemsep=8pt]
+
+\item \textbf{樣品固定與接線}
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+    \item 確認樣品已依量測需求（In-plane 或 Out-of-plane）牢固固定於樣品座上。
+    \item 使用銅線完成接線後，於樣品電極與樣品座接點處塗覆適量導電銀膠，以確保電性連接穩定。
+    \item 銀膠塗覆完成後，建議置於加熱臺加熱至少 30--60 分鐘，使其完全固化。
+\end{enumerate}
+
+\item \textbf{接點編號與電性確認}
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+    \item \textbf{編號規則：}樣品座背面最長之接點定義為 \textbf{No.1}，其餘接點依逆時針方向依序編號，共 20 個接點。
+    \item \textbf{導通性檢測：}將樣品座連接至 \textbf{Connecting Box}，利用電表確認各接點之導通狀態與接線正確性。
+    \item \textbf{紀錄建議：}建立接點編號與樣品電極位置之對應表，並記錄各量測通道之初始電阻值，以供後續低溫量測比對。
+\end{enumerate}
+
+\end{itemize}
+
+\end{tcolorbox}
+
+\begin{enumerate}
+
+    \item \textbf{拆卸尾端 Holder}：
+
+    旋開樣品桿尾端之 Holder，並小心取下，暫置於乾淨且平整之工作平台上。
+
+    \item \textbf{拆卸樣品保護罩}：
+
+    \begin{itemize}
+        \item 使用專用螺絲起子鬆開固定螺絲，並卸下樣品保護罩。
+        \item 為避免保護罩受力不均、螺紋損傷或壓迫內部彈簧針腳，鬆開螺絲時應遵循\textbf{對角鬆開}原則，依序交替鬆開各固定螺絲。
+    \end{itemize}
+
+    \item \textbf{更換與定位樣品座}：
+
+    取下原有樣品座後，將已完成接線與檢測之新樣品座置入 Holder 中，並確認 Holder 凹槽面朝下。為避免安裝方向錯誤，應依下列任一方式確認定位方向：
+
+    \begin{itemize}
+        \item 樣品座四個角落中有一角設計為缺角，安裝時應使缺角位於右下角位置，並確保樣品座完全貼合定位面。
+        \item 由樣品座背面觀察時，最長之 \textbf{No.1} 接點應朝向正下方。
+    \end{itemize}
+
+    \item \textbf{復位與固定}：
+
+    \begin{itemize}
+        \item 重新裝回樣品保護罩。
+        \item 依對角順序逐步鎖緊固定螺絲，以確保受力均勻並避免樣品座偏移。
+        \item 確認保護罩已牢固固定後，將 Holder 插回樣品桿尾端並旋緊固定。
+    \end{itemize}
+
+\end{enumerate}
+
+\subsubsection{插回樣品桿 (Probe Insert)} \label{sec:probe-insert}
+
+\begin{enumerate}
+    \item \textbf{置入 Airlock}：
+    雙手牢固扶好樣品長桿，將其垂直置入 Airlock（氣閘腔）中，直至頂端 O-ring 完全密合，隨後確實鎖緊固定卡鉗（Clamp）。
+    
+    \item \textbf{抽氣與管路純化 (Evacuation)}：
+    \begin{itemize}
+        \item 啟動 IDP-3 乾式幫浦，並同時開啟 \textbf{Wiper Seal} 與 \textbf{Airlock} 的閥門，持續抽氣約 15--20 分鐘。
+        \item 視需要同時開啟 \textbf{He Valve}，使充氦管路維持高純度氦氣環境。
+        \item 抽氣完成後，\textbf{僅關閉 Airlock 閥門}（保持 Wiper Seal 繼續抽氣）。
+    \end{itemize}
+
+    \item \textbf{開啟通道與壓力確認 (Open Gate Valve)}：
+    \begin{itemize}
+        \item \textbf{重要}：\textbf{務必確認 Gate Valve 已完全開啟}，否則後續下推樣品桿時將會發生嚴重碰撞損壞。
+        \item \label{item:vti-he-fill} \textbf{壓力檢查}：檢查VTI壓力錶，確認 VTI 的氦氣壓力維持在 \textbf{0.1 至 0.2 bar} 之間。若壓力不足，請微開 \textbf{Airlock 閥門} 與 \textbf{He Valve}進行微量補氣。
+    \end{itemize}
+
+    \item \textbf{緩慢下推樣品桿 (Probe Lowering)}：
+    \begin{itemize}
+        \item 鬆開定位標記處的固定螺絲，以\textbf{「雙手扶持、邊微幅旋轉、邊緩慢下推」}的方式將樣品桿推至正確量測位置。
+        \item \textbf{下推期間 Wiper Seal 閥門必須保持開啟抽氣狀態}，以即時抽離因下推動作而帶入的微量大氣與水氣。
+        \item \textbf{程序結束}：長桿定位完成後，確實關閉 \textbf{Wiper Seal 閥門} 並關閉 IDP-3 幫浦。
+    \end{itemize}
+\end{enumerate}
+
+\vspace{0.5em}
+至此，已完成所有更換樣品之實體操作。接下來，請依實驗需求編寫 Sequence 量測序列並開始執行實驗。詳細的軟體操作與 Sequence 設定說明，請參閱 \textbf{附錄 B}。
+
+\begin{tcolorbox}[warningbox]
+由於後續量測涉及高真空與低溫環境，更換樣品過程中應全程配戴乾淨之無粉手套（Nitrile Gloves），並避免以裸手接觸樣品座、樣品桿末端及相關真空接觸面，以防止油污或微粒污染影響真空品質與量測穩定性。
+\end{tcolorbox}
+
+\section{維護 (Maintenance)}
+
+\subsection{日常檢查清單}
+
+\begin{table}[!ht]
+    \centering
+    \renewcommand{\arraystretch}{1.5} % 增加行高，讓表格不擁擠
+    \begin{tabularx}{\textwidth}{|l|X|l|c|}
+        \hline
+        \textbf{檢查類別} & \textbf{檢查重點與動作} & \textbf{標準範圍} \\ \hline
+        \textbf{環境水冷} & 檢查 Chiller 面板，確認循環水冷供應正常。 & \SI{20}{\degreeCelsius} $\pm$ 2 \\ \hline
+        \textbf{動力壓縮} & 查看 Compressor 壓力表，確保氦氣驅動壓力。 & 指針朝上 \\ \hline
+        \textbf{高真空度} & 確認壓力計顯示之 OVC 真空。 & $< \num{1e-4}$ mbar \\ \hline
+        \textbf{He Dump} & 輕敲並確認壓力計 & 0.6 - 0.8 bar \\ \hline
+        \textbf{Scroll Pump} & 確認運作溫度與是否有異音 & 手摸上去不應有燙手的感覺 \\ \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{重灌氦氣}
+
+當 He Circuit 內之氦氣純度下降、系統降溫表現異常，或經長時間停機後需要重新建立乾淨的氦氣循環環境時，需進行 He Circuit 抽氣與氦氣重灌作業。重灌氦氣與一般停機後重新開機的流程大致相同，主要差異在於 He Dump 是否一併進行抽氣：
+
+\begin{itemize}
+    \item \textbf{一般重新開機：}He Dump 保持隔離，僅抽除 He Dump 以外之 He Circuit 管路，以避免原有高純度氦氣受到外界空氣與水氣污染。
+    \item \textbf{重灌氦氣：}He Dump 與 He Circuit 皆須進行抽氣，待系統充分抽除殘留氣體與水氣後，再重新充入高純度氦氣。
+\end{itemize}
+
+以下以完整的重灌氦氣程序進行說明。
+
+\begin{enumerate}
+    \item \textbf{系統抽氣前準備：}進行重灌氦氣前，應先依照下列順序關閉系統，使 He Circuit 與各設備進入可進行抽氣作業的狀態。
+
+    \begin{enumerate}
+        \item 關閉 VTI Valve（V11），先隔離 VTI 與 Scroll Pump 之間的氣路。
+        \item 關閉 Scroll Pump。V11 關閉後應儘快停止 Scroll Pump，避免 Pump 持續運轉而造成過高的氣體負載。
+        \item 關閉 He Dump Valve（V12），暫時將 He Dump 與其餘 He Circuit 隔離。
+        \item 關閉 Compressor，並等待約 1 小時後再關閉冷水機（Chiller）。
+        \item 關閉 Magnet Power Supply、控制電腦、Lake Shore Temperature Controller 以及其他相關控制器與量測儀器，最後關閉系統總電源（電閘）。（若只是抽換氦氣則不用）
+    \end{enumerate}
+    \begin{tcolorbox}[warningbox]
+        關閉氦氣循環後，建議至少靜置 36 小時，使 He Pot 由正常運轉時約 3.6 K 的低溫狀態自然回溫後，再進行 He Circuit 抽氣。不建議於 He Pot 仍處於極低溫時直接抽氣，以避免對 Pump 及系統造成額外負擔。
+    \end{tcolorbox}
+    
+\item \textbf{抽除 He Circuit 內氦氣：}確認 He Pot 已充分回溫後，即可開始抽除 He Circuit 內原有的氦氣。此步驟使用 Pump Station（Dry Pump + Turbo Pump）進行抽氣，操作程序如下：
+
+\begin{enumerate}
+    \item \textbf{切換抽氣管路：}將原先連接於 VTI 與 Scroll Pump 之間的管路拆下，改接至 Pump Station 後方之 Bypass 抽氣口。此位置較靠近 He Dump 與 Needle Valve，可縮短主要抽氣路徑並提升 He Circuit 的抽氣效率。
+
+    \item \textbf{啟動 Pump Station 進行初抽：}啟動 Pump Station 時，先僅開啟 Dry Pump，Turbo Pump 暫時保持關閉。此時抽氣路徑仍經過 Turbo Pump，由 Dry Pump 負責初步抽氣。
+    
+    \begin{tcolorbox}[notebox]
+    此 Pump Station 平時大多處於關機狀態，因此重新使用時，Turbo Pump 不需一開始即啟動。先以 Dry Pump 完成初抽，待壓力降低至適當範圍後再啟動 Turbo Pump。
+    \end{tcolorbox}
+    
+    \item \textbf{逐段開啟 He Circuit：}Pump Station 開始抽氣後，由靠近 Pump Station 的一端開始，依序緩慢開啟下列閥門：
+    \begin{enumerate}
+        \item He Dump 旁路後方之黑色大閥。
+        \item Bypass 管路上的兩個閥門 (V13、V16)。
+        \item He Dump Valve（V12）。
+        \item VTI Valve（V11）。
+    \end{enumerate}
+
+
+    \begin{tcolorbox}[warningbox]
+    He Circuit 各閥門不可一次全部開啟。開閥過程應緩慢進行，並同時觀察 Pump Station 的運轉聲及壓力變化。若 Pump 聲音仍明顯偏大，應先等待氣體負載降低後再繼續操作。
+    \end{tcolorbox}
+
+    \item \textbf{啟動 Turbo Pump：}完成上述閥門開啟後，持續使用 Dry Pump 進行初抽。當 Pump Station 壓力表讀值降至 $1\times10^{-1}$ mbar以下時，即可啟動 Turbo Pump，開始進一步進行高真空抽氣。
+
+    \item \textbf{長時間抽氣：}Turbo Pump 啟動後，持續對 He Circuit 抽氣至少 1 週，以充分抽除管路內殘留的氣體與水氣。尤其 Needle Valve 附近為整個 He Circuit 中較難充分抽乾淨的位置，因此需透過長時間抽氣，使該區域盡可能達到良好的真空狀態。
+    
+    \begin{tcolorbox}[tipbox]
+    在抽氣過程中，可將 Scroll Pump 短暫開啟約 3--5 秒，以幫助排出幫浦內部殘留或滯留的氦氣，但每次開啟時間不可超過 5 秒。
+    
+    當 He Circuit 壓力降至約 $ 10^{-5}\,\mathrm{mbar}$ 時，可將溫控器後方 Setpoint A 的接線切換至 Trap Heater，對 Trap 進行加熱，使吸附於其表面的殘留氣體釋放並由 Pump Station 抽除。每次加熱功率不可超過 20\%，加熱約 20--30 分鐘後停止加熱並靜置約 1 小時，如此重複至少 2--3 次。
+    \end{tcolorbox}
+
+    
+
+\end{enumerate}
+
+\item \textbf{重新充入氦氣：}完成 He Circuit 長時間抽氣並確認真空狀態穩定後，即可開始重新充入高純度氦氣。充氦過程應依照實際管路配置與閥門順序逐步進行，並持續觀察 He Dump 與 He Circuit 的壓力變化，避免一次大量進氣造成壓力快速上升。
+
+\begin{enumerate}
+    \item \textbf{充氦管路預抽氣：}正式充氦前，先啟動 IDP-3，依序開啟 Wiper Seal Valve、Airlock Valve 與 He Valve，對充氦管路抽氣約 30 分鐘，以移除長時間放置後可能滲入的空氣與水氣。
+    
+    \item \textbf{充氦前準備：}完成管路預抽氣後，先關閉 He Valve，打開氦氣鋼瓶使高純度氦氣充滿透明管路。隨後依序關閉 Wiper Seal Valve、Airlock Valve、IDP-3，以及 Pump Station 的高真空計。
+
+    \item \textbf{充入氦氣：}關閉旁路後方連接 Pump Station 的黑色大閥，並打開透明管尾端之充氦通路。充氣過程中持續觀察 He Dump 壓力錶，將 He Dump 充至約 $1.2\,\mathrm{bar}$。
+
+    \item \textbf{隔離 He Dump：}達到目標壓力後，迅速關閉 VTI Valve（V11）與 He Dump Valve（V12），將 He Dump 內的氦氣隔離。
+
+    \item \textbf{補充 VTI 中的氦氣：}由於前述抽氣程序同時抽除了 VTI 內的氦氣，因此需重新補充 VTI 中的氦氣。操作方式參見 \hyperref[item:vti-he-fill]{第 \ref*{sec:probe-insert} 節第 \ref*{item:vti-he-fill} 項}。
+
+    \item \textbf{完成充氦：}最後關閉 Bypass 管路上的 V13 與 V16。確認各閥門狀態正常後，即完成氦氣重灌程序。
+    
+    \begin{tcolorbox}[warningbox]
+    He Dump 壓力不可超過 $1.3\,\mathrm{bar}$。充氦及隔離 He Dump 的操作應連續且迅速進行，並盡量縮短各步驟間的間隔時間，以避免管路長時間放置而增加外界空氣滲入的機會。
+    \end{tcolorbox}
+\end{enumerate}
+
+\item \textbf{抽 OVC：}完成 He Circuit 重灌後，將 Pump Station 的抽氣管路改接至 OVC 抽氣接口。對 OVC 進行抽氣 4 天，至少抽到 $5\times10^{-5}$ 以下。
+
+\item \textbf{抽 Bypass 管路：}由於前述 OVC 抽氣操作過程中，Bypass 管路與 Scroll Pump 曾接觸大氣，因此在正式恢復氦氣循環前，需重新對此段管路進行抽氣約 1.5 天。抽氣期間可同步啟動相關冷卻設備，使系統各部件逐步降溫。
+
+\begin{enumerate}
+    \item 開啟冷水機（Chiller），並確認水位高於水箱高度的一半。
+    \item 確認 VTI Valve（V11）完全關閉，將原先的 ``VTI Valve -- Bypass'' 管路配置恢復為 ``VTI Valve -- Scroll Pump''。
+    \item 關閉 OVC 抽氣路徑，將原先連接於 OVC 的 Pump Station 抽氣管拆下，重新接回 Bypass 抽氣口。
+    \item 依序開啟旁路後方黑色大閥、V13 與 V16，開始對 Bypass 管路及 Scroll Pump 進行抽氣。
+    \item 抽氣過程中一樣短暫啟動 Scroll Pump 約 3--5 秒，至少 2--3 次，完成後立即關閉。
+    \item 待冷水機水溫降至約 $20\,^{\circ}\mathrm{C}$ 後，啟動 Compressor。冷水機與 Compressor 的啟動時間通常相隔約 30 分鐘。
+    \item 維持上述狀態約 1.5 天，使 Bypass 管路持續抽氣，同時讓系統各部件逐步降溫。
+\end{enumerate}
+
+\item \textbf{啟動氦循環：}
+    \begin{enumerate}
+        \item 關閉所有抽氣的閥門，並開啟 VTI valve、V12。 
+        \item 來回啟動 Scroll Pump，調整針閥位置，觀察各部件溫度，跟 He Dump 的壓力錶關係。最後，平衡位置針閥的壓力應小於 10 mbar、He Dump 壓力錶應低於 0.9 bar，且各部件的工作溫度皆在正常狀況。
+    \end{enumerate}
+
+\begin{tcolorbox}[tipbox]
+不需等待所有部件完全降至最低溫後才啟動氦氣循環。由於在氦氣循環尚未建立前，系統的熱平衡僅為暫時狀態，即使繼續等待至最低溫，實際意義也不大。因此，通常待磁鐵降溫至接近穩定後即可開始氦氣循環。
+\end{tcolorbox}
+
+\end{enumerate}
+
+
+\section{FAQ \& 故障排除}
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabularx}{\textwidth}{l X l} % 移除垂直線 |
+        \toprule
+        \textbf{徵兆} & \textbf{可能原因} & \textbf{優先動作} \\
+        \midrule
+        溫度降不下去 & VTI 氦氣不足或 OVC 真空惡化 & 補充 VTI 氦氣 / 檢查真空 \\
+        磁場中斷 & 水冷機 (Chiller) 故障或流量低或 Quench 發生 & 檢查水冷壓力並停止量測 \\
+        數據雜訊大 & \textbf{導電銀膠}未乾或接點鬆脫 & 重新導通測試 \\
+        針閥堵塞 & 氦氣不純導致低溫結冰 & 回溫至 300 K 並抽換氣 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\appendix
+\section{附錄：硬體}
+
+\subsection{系統示意圖}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{system2.png}
+    \caption{System}
+\end{figure}
+
+
+\section{附錄：軟體} \label{app:software}
+
+
+\end{document}
